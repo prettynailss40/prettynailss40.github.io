@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pretty Nails – Prothésiste ongulaire</title>
+<meta name="claude:search" content="Site vitrine d'une prothésiste ongulaire avec ses prestations, une galerie de réalisations, ses réseaux et une prise de rendez-vous en ligne. Le visiteur choisit une prestation, un jour et un créneau puis laisse ses coordonnées. Style rose poudré et doré, typographie élégante, façon site de salon de beauté.">
+<meta name="description" content="Pretty Nails, prothésiste ongulaire dans les Landes : pose gel, remplissage, semi-permanent. Réserve ton rendez-vous en ligne.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F9E4E1,#2A1B1D);--card:light-dark(#FFF8F6,#3A2629);--ink:light-dark(#5E2E31,#F6DEDB);--soft:light-dark(#7E4F51,#D9B5B1);--acc:light-dark(#A85A5C,#E7A5A3);--on:light-dark(#fff,#2A1B1D);--line:light-dark(#E8C3BF,#5A3E41)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.08;margin:0}
+h2{font-size:clamp(34px,5vw,48px);color:var(--acc)}
+a{color:var(--acc)}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+section{padding:72px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:99px;background:var(--acc);color:var(--on);font:500 16px Jost,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:none;color:var(--acc);border:1.5px solid var(--acc)}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+nav .nom{font:italic 500 26px 'Cormorant Garamond',serif;color:var(--acc);text-decoration:none;margin-right:auto}
+nav .liens{display:flex;gap:22px}
+nav .liens a{color:var(--ink);text-decoration:none}
+nav .btn{min-height:44px;padding:0 20px}
+@media(max-width:720px){nav .liens{display:none}}
+</style>
+<nav aria-label="Menu principal">
+  <div class="wrap">
+    <a class="nom" href="#accueil">Pretty Nails</a>
+    <div class="liens"><a href="#prestations">Prestations</a><a href="#realisations">Réalisations</a><a href="#infos">Infos</a></div>
+    <a class="btn" href="#reserver">Réserver</a>
+  </div>
+</nav>
+
+<style>
+.hero{padding:40px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero img{width:100%;max-width:520px;aspect-ratio:1;border-radius:50%;object-fit:cover;justify-self:center;box-shadow:0 30px 60px -30px rgba(120,50,55,.45)}
+.hero h1{font-size:clamp(40px,6vw,64px);color:var(--ink)}
+.hero h1 em{color:var(--acc)}
+.hero p{font-size:18px;color:var(--soft);max-width:460px;margin:20px 0 28px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:28px}.hero img{max-width:340px;order:-1}.hero{text-align:center}.hero p{margin-inline:auto}.hero .actions{justify-content:center}}
+</style>
+<header class="hero" id="accueil">
+  <div class="wrap">
+    <div>
+      <h1>Des ongles qui te <em>ressemblent</em></h1>
+      <p>Prothésiste ongulaire dans les Landes. Pose gel, remplissage, semi-permanent et nail art, sur rendez-vous.</p>
+      <div class="actions">
+        <a class="btn" href="#reserver">Prendre rendez-vous</a>
+        <a class="btn ghost" id="insta-hero" href="https://www.instagram.com/pretty.nailss40">Voir mon Instagram</a>
+      </div>
+    </div>
+    <img src="logo.jpg" alt="Logo Pretty Nails : une main aux ongles vernis et le nom pretty.nailss40">
+  </div>
+</header>
+
+<style>
+#prestations{background:var(--card)}
+.tarifs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 48px;margin-top:32px}
+.tarif{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tarif h3{font-size:25px}
+.tarif .prix{font:600 25px 'Cormorant Garamond',serif;color:var(--acc)}
+.tarif p{margin:0;color:var(--soft);font-size:15px;grid-column:1/-1}
+.note{font-size:14px;color:var(--soft);margin-top:20px}
+</style>
+<section id="prestations">
+  <div class="wrap">
+    <h2>Prestations</h2>
+    <div class="tarifs" id="tarifs"></div>
+    <p class="note">Nail art : +5 € par ongle décoré. Tarifs indicatifs, à confirmer.</p>
+  </div>
+</section>
+
+<style>
+.galerie{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 0 8px;scrollbar-width:thin}
+.galerie figure{flex:0 0 min(78%,300px);margin:0;aspect-ratio:4/5;border-radius:20px;overflow:hidden;scroll-snap-align:start;background:linear-gradient(160deg,var(--card),var(--line));display:grid;place-items:center;color:var(--soft);font-size:15px;position:relative}
+.galerie img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fleches{display:flex;gap:10px;justify-content:flex-end}
+.fleches button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--acc);background:none;color:var(--acc);font-size:20px;cursor:pointer}
+.tete{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<section id="realisations">
+  <div class="wrap">
+    <div class="tete">
+      <h2>Mes réalisations</h2>
+      <div class="fleches"><button id="prec" aria-label="Photo précédente">‹</button><button id="suiv" aria-label="Photo suivante">›</button></div>
+    </div>
+    <div class="galerie" id="galerie" tabindex="0" aria-label="Galerie de poses"></div>
+    <p class="note">Encore plus de poses sur <a id="insta-gal" href="https://www.instagram.com/pretty.nailss40">Instagram @pretty.nailss40</a></p>
+  </div>
+</section>
+
+<style>
+#reserver{background:var(--card)}
+.etape{margin-top:36px}
+.etape h3{font:500 15px Jost,sans-serif;color:var(--soft);margin-bottom:12px}
+.etape h3 b{color:var(--acc);font-weight:500}
+.choix{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 16px;min-height:44px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.opt small{color:var(--soft)}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:var(--on)}
+.opt[aria-pressed=true] small{color:inherit}
+.opt:disabled{opacity:.35;cursor:default}
+.jours{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.jours .opt{flex:0 0 74px;align-items:center;text-align:center;scroll-snap-align:start;padding:10px 6px}
+.jours .opt b{font:600 24px 'Cormorant Garamond',serif}
+.heures{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.heures .opt{align-items:center;padding:10px}
+.vide{color:var(--soft);font-size:15px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:680px}
+label{display:grid;gap:4px;font-size:15px;color:var(--soft)}
+input,textarea{font:16px Jost,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+textarea{min-height:80px;resize:vertical}
+.large{grid-column:1/-1}
+.accord{display:flex;gap:10px;align-items:flex-start;grid-column:1/-1}
+.accord input{min-height:auto;width:20px;height:20px;margin-top:3px}
+.piege{position:absolute;left:-9999px}
+.recap{grid-column:1/-1;background:var(--bg);border-radius:14px;padding:14px 16px}
+.msg{grid-column:1/-1;margin:0;font-weight:500}
+.msg.err{color:light-dark(#B0303A,#FF9AA2)}
+.ok{background:var(--bg);border-radius:20px;padding:32px;text-align:center;max-width:560px}
+.ok h3{font-size:34px;color:var(--acc);margin-bottom:8px}
+.demo{display:inline-block;margin-top:10px;font-size:13px;color:var(--soft)}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+</style>
+<section id="reserver">
+  <div class="wrap">
+    <h2>Prendre rendez-vous</h2>
+    <span class="demo" id="demo" hidden>Aperçu : créneaux fictifs, aucune réservation n'est envoyée.</span>
+    <div id="resa">
+      <div class="etape"><h3><b>1.</b> Choisis ta prestation</h3><div class="choix" id="c-presta"></div></div>
+      <div class="etape" id="e-jour" hidden><h3><b>2.</b> Choisis un jour</h3><div class="jours" id="c-jour"></div></div>
+      <div class="etape" id="e-heure" hidden><h3><b>3.</b> Choisis l'heure</h3><div class="heures" id="c-heure"></div></div>
+      <div class="etape" id="e-form" hidden>
+        <h3><b>4.</b> Tes coordonnées</h3>
+        <form id="form" novalidate>
+          <div class="recap" id="recap"></div>
+          <label>Prénom et nom<input id="f-nom" name="nom" autocomplete="name" required></label>
+          <label>Téléphone<input id="f-tel" name="telephone" type="tel" autocomplete="tel" required></label>
+          <label class="large">E-mail (pour la confirmation)<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+          <label class="large">Une remarque ? (forme, couleur, inspiration…)<textarea id="f-note" name="note" maxlength="500"></textarea></label>
+          <label class="piege" aria-hidden="true">Ne pas remplir<input id="f-site" name="site" tabindex="-1" autocomplete="off"></label>
+          <label class="accord"><input type="checkbox" id="f-ok" required><span>J'accepte que mes coordonnées servent uniquement à gérer mon rendez-vous.</span></label>
+          <p class="msg" id="msg" role="status"></p>
+          <button class="btn large" id="envoyer" type="submit">Confirmer le rendez-vous</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#infos .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:40px}
+#infos h3{font-size:28px;color:var(--acc);margin-bottom:12px}
+.horaires{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;margin:0}
+.horaires dd{margin:0;color:var(--soft)}
+.reseaux{display:flex;flex-direction:column;gap:10px}
+.reseaux a{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none}
+.reseaux svg{width:24px;height:24px;stroke:var(--acc);fill:none;stroke-width:1.6}
+</style>
+<section id="infos">
+  <div class="wrap">
+    <div><h3>Où me trouver</h3><p id="adresse">Landes (40)</p><p id="tel"></p></div>
+    <div><h3>Horaires</h3><dl class="horaires" id="horaires"></dl></div>
+    <div><h3>Mes réseaux</h3><div class="reseaux" id="reseaux"></div></div>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer details{max-width:620px}
+footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+</style>
+<footer>
+  <div class="wrap">
+    <span>© <span id="annee"></span> Pretty Nails</span>
+    <details>
+      <summary>Mentions légales</summary>
+      <p>Pretty Nails, entreprise individuelle. Nom de l'exploitante, SIRET et adresse à compléter.<br>
+      Hébergement : GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.<br>
+      Données personnelles : les informations saisies lors d'une réservation servent uniquement à gérer le rendez-vous et ne sont jamais transmises à des tiers. Pour les consulter ou les supprimer, écris à pretty.nailss40@gmail.com.</p>
+    </details>
+  </div>
+</footer>
+
+<script>
+{
+// ⬇️ Colle ici l'URL de l'application Web Apps Script (entre les guillemets)
+const API_URL = '';
+
+const DEMO = !API_URL;
+const SECOURS = {
+  prestations: [
+    { id: 1, nom: 'Pose gel / capsules', prix: 45, duree: 90, description: 'Rallongement avec capsules et gel, forme et couleur au choix' },
+    { id: 2, nom: 'Remplissage', prix: 35, duree: 75, description: 'Entretien de ta pose toutes les 3 à 4 semaines' },
+    { id: 3, nom: 'Semi-permanent mains', prix: 25, duree: 45, description: 'Vernis semi-permanent, tenue 2 à 3 semaines' },
+    { id: 4, nom: 'Semi-permanent pieds', prix: 30, duree: 45, description: 'Vernis semi-permanent sur les pieds' },
+    { id: 5, nom: 'Renfort ongles naturels', prix: 35, duree: 60, description: 'Gel sur tes ongles naturels pour les renforcer' },
+    { id: 6, nom: 'Dépose', prix: 15, duree: 30, description: 'Retrait propre de gel ou semi-permanent' },
+  ],
+  joursOuverts: [false, true, true, true, true, true, false],
+  joursMax: 30,
+  horaires: ['fermé', '09h00 – 18h00', '09h00 – 18h00', '09h00 – 18h00', '09h00 – 18h00', '09h00 – 16h00', 'fermé'],
+  infos: { adresse: 'Landes (40)', instagram: 'https://www.instagram.com/pretty.nailss40', tiktok: '', facebook: '', telephone: '' },
+};
+const NOMS_JOURS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+const PHOTOS = ['photos/1.jpg', 'photos/2.jpg', 'photos/3.jpg', 'photos/4.jpg', 'photos/5.jpg', 'photos/6.jpg'];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const duree = m => m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '') : m + ' min';
+const cle = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const JOURS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const longue = k => { const [a, m, j] = k.split('-').map(Number); return new Date(a, m - 1, j).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }); };
+
+let cfg = SECOURS;
+const choix = { presta: null, date: null, heure: null };
+
+async function api(params) {
+  const r = await fetch(API_URL + '?' + new URLSearchParams(params));
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.erreur || 'Erreur');
+  return j;
+}
+
+function rendreTarifs() {
+  $('tarifs').innerHTML = cfg.prestations.map(p =>
+    `<div class="tarif"><h3>${esc(p.nom)}</h3><span class="prix">${esc(p.prix)} €</span><p>${esc(p.description)} · ${duree(p.duree)}</p></div>`).join('');
+}
+
+function rendreGalerie() {
+  $('galerie').innerHTML = PHOTOS.map((src, i) => `<figure><span>Photo à venir</span><img src="${src}" alt="Pose réalisée n°${i + 1}" loading="lazy"></figure>`).join('');
+  $('galerie').querySelectorAll('img').forEach(img => img.addEventListener('error', () => img.remove()));
+  const pas = () => $('galerie').firstElementChild.offsetWidth + 16;
+  $('prec').onclick = () => $('galerie').scrollBy({ left: -pas(), behavior: 'smooth' });
+  $('suiv').onclick = () => $('galerie').scrollBy({ left: pas(), behavior: 'smooth' });
+  $('galerie').addEventListener('keydown', e => { if (e.key === 'ArrowRight') $('suiv').click(); if (e.key === 'ArrowLeft') $('prec').click(); });
+}
+
+function rendreInfos() {
+  const i = cfg.infos || {};
+  $('adresse').textContent = i.adresse || 'Landes (40)';
+  $('tel').textContent = i.telephone ? 'Tél. ' + i.telephone : '';
+  const hor = cfg.horaires || SECOURS.horaires;
+  $('horaires').innerHTML = NOMS_JOURS.map((j, n) => `<dt>${j}</dt><dd>${esc(hor[n])}</dd>`).join('');
+  const icones = {
+    Instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>',
+    TikTok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 3 2.5 4.5 5 4.5"/></svg>',
+    Facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M13 21v-8h3M13 13v-2.5A2.5 2.5 0 0 1 15.5 8H17M10 13h3"/></svg>',
+  };
+  const liens = [['Instagram', i.instagram, '@pretty.nailss40'], ['TikTok', i.tiktok, 'TikTok'], ['Facebook', i.facebook, 'Facebook']].filter(l => /^https:\/\//.test(l[1] || ''));
+  $('reseaux').innerHTML = liens.map(([n, u, t]) => `<a href="${esc(u)}">${icones[n]}${esc(t)}</a>`).join('');
+  if (i.instagram && /^https:\/\//.test(i.instagram)) { $('insta-hero').href = i.instagram; $('insta-gal').href = i.instagram; }
+}
+
+function bouton(contenu, actif, choisi, attrs = '') {
+  return `<button type="button" class="opt" aria-pressed="${choisi}" ${actif ? '' : 'disabled'} ${attrs}>${contenu}</button>`;
+}
+
+function rendrePrestas() {
+  $('c-presta').innerHTML = cfg.prestations.map(p =>
+    bouton(`<span>${esc(p.nom)}</span><small>${esc(p.prix)} € · ${duree(p.duree)}</small>`, true, choix.presta === p.id, `data-id="${p.id}"`)).join('');
+}
+
+function rendreJours() {
+  const auj = new Date();
+  const jours = [];
+  for (let n = 0; n <= cfg.joursMax; n++) {
+    const d = new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() + n);
+    jours.push(d);
+  }
+  $('c-jour').innerHTML = jours.map(d => {
+    const k = cle(d), ouvert = cfg.joursOuverts[(d.getDay() + 6) % 7];
+    return bouton(`<small>${JOURS[d.getDay()]}</small><b>${d.getDate()}</b><small>${MOIS[d.getMonth()]}</small>`, ouvert, choix.date === k, `data-k="${k}" aria-label="${longue(k)}${ouvert ? '' : ', fermé'}"`);
+  }).join('');
+}
+
+function creneauxDemo(k) {
+  const p = cfg.prestations.find(x => x.id === choix.presta);
+  const graine = Number(k.replaceAll('-', '')) % 7;
+  const tous = ['09:00', '09:30', '10:00', '10:30', '11:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30'];
+  return tous.filter((h, i) => (i + graine) % 3 !== 0 && (p.duree < 80 || i % 2 === 0));
+}
+
+async function rendreHeures() {
+  $('e-heure').hidden = false;
+  $('c-heure').innerHTML = '<p class="vide">Recherche des créneaux…</p>';
+  try {
+    const liste = DEMO ? creneauxDemo(choix.date) : (await api({ action: 'creneaux', date: choix.date, prestation: choix.presta })).creneaux;
+    $('c-heure').innerHTML = liste.length
+      ? liste.map(h => bouton(h.replace(':', 'h'), true, choix.heure === h, `data-h="${h}"`)).join('')
+      : '<p class="vide">Plus de créneau libre ce jour-là, essaie un autre jour.</p>';
+  } catch (e) {
+    $('c-heure').innerHTML = `<p class="vide">Impossible de charger les créneaux (${esc(e.message)}).</p>`;
+  }
+}
+
+function majRecap() {
+  const p = cfg.prestations.find(x => x.id === choix.presta);
+  $('recap').innerHTML = `<b>${esc(p.nom)}</b> · ${esc(p.prix)} €<br>${esc(longue(choix.date))} à ${choix.heure.replace(':', 'h')}`;
+}
+
+$('c-presta').addEventListener('click', e => {
+  const b = e.target.closest('[data-id]'); if (!b) return;
+  choix.presta = Number(b.dataset.id); choix.heure = null;
+  rendrePrestas(); rendreJours();
+  $('e-jour').hidden = false; $('e-form').hidden = true;
+  if (choix.date) rendreHeures();
+  $('e-jour').scrollIntoView({ block: 'nearest' });
+});
+$('c-jour').addEventListener('click', e => {
+  const b = e.target.closest('[data-k]'); if (!b) return;
+  choix.date = b.dataset.k; choix.heure = null;
+  rendreJours(); $('e-form').hidden = true; rendreHeures();
+});
+$('c-heure').addEventListener('click', e => {
+  const b = e.target.closest('[data-h]'); if (!b) return;
+  choix.heure = b.dataset.h;
+  $('c-heure').querySelectorAll('[data-h]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  majRecap(); $('e-form').hidden = false; $('msg').textContent = '';
+  $('e-form').scrollIntoView({ block: 'nearest' });
+});
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('msg'); msg.className = 'msg err';
+  const data = { prestation: choix.presta, date: choix.date, heure: choix.heure, nom: $('f-nom').value.trim(), telephone: $('f-tel').value.trim(), email: $('f-email').value.trim(), note: $('f-note').value.trim(), site: $('f-site').value };
+  if (data.nom.length < 2) return msg.textContent = 'Indique ton prénom et ton nom.';
+  if (data.telephone.replace(/\D/g, '').length < 10) return msg.textContent = 'Vérifie ton numéro de téléphone.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return msg.textContent = 'Vérifie ton adresse e-mail.';
+  if (!$('f-ok').checked) return msg.textContent = 'Coche la case pour accepter.';
+  $('envoyer').disabled = true; msg.className = 'msg'; msg.textContent = 'Envoi en cours…';
+  try {
+    if (!DEMO) {
+      const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify(data) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.erreur);
+    }
+    const p = cfg.prestations.find(x => x.id === choix.presta);
+    $('resa').innerHTML = `<div class="ok" role="status"><h3>C'est réservé ✨</h3><p><b>${esc(p.nom)}</b><br>${esc(longue(choix.date))} à ${choix.heure.replace(':', 'h')}</p><p>Tu vas recevoir un e-mail de confirmation à <b>${esc(data.email)}</b>, puis un rappel la veille.</p></div>`;
+  } catch (err) {
+    msg.className = 'msg err'; msg.textContent = err.message || 'Une erreur est survenue, réessaie.';
+    $('envoyer').disabled = false;
+    if (/pris/.test(err.message)) { choix.heure = null; rendreHeures(); }
+  }
+});
+
+async function demarrer() {
+  $('annee').textContent = new Date().getFullYear();
+  $('demo').hidden = !DEMO;
+  rendreGalerie();
+  if (!DEMO) { try { cfg = await api({ action: 'config' }); } catch (e) { cfg = SECOURS; } }
+  rendreTarifs(); rendreInfos(); rendrePrestas();
+}
+demarrer();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
