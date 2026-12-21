@@ -40,6 +40,11 @@ nav .liens a{color:var(--ink);text-decoration:none}
 nav .btn{min-height:44px;padding:0 20px}
 @media(max-width:720px){nav .liens{display:none}}
 </style>
+<style>
+.bandeau{background:linear-gradient(90deg,#E7A5A3,#F6DEDB,#E7A5A3);color:#5E2E31;display:flex;align-items:center;justify-content:center;gap:14px;padding:9px 16px;font:500 13px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+@media(max-width:480px){.bandeau{font-size:11px;letter-spacing:.1em;gap:10px}}
+</style>
+<div class="bandeau"><span aria-hidden="true">✦</span><span>Prothésiste ongulaire · Landes (40)</span><span aria-hidden="true">✦</span></div>
 <nav aria-label="Menu principal">
   <div class="wrap">
     <a class="nom" href="#accueil">Pretty Nailss</a>
@@ -62,7 +67,7 @@ nav .btn{min-height:44px;padding:0 20px}
   <div class="wrap">
     <div>
       <h1>Des ongles qui te <em>ressemblent</em></h1>
-      <p>Prothésiste ongulaire dans les Landes. Pose gel, semi‑permanent et nail art, sur rendez-vous.</p>
+      <p>Prothésiste ongulaire débutante dans les Landes.<br>Gel, semi‑permanent et nail art, à petits prix.</p>
       <div class="actions">
         <a class="btn" href="#reserver">Prendre rendez-vous</a>
         <a class="btn ghost" id="insta-hero" href="https://www.instagram.com/pretty.nailss40">Voir mon Instagram</a>
@@ -93,9 +98,10 @@ nav .btn{min-height:44px;padding:0 20px}
 .galerie{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 0 8px;scrollbar-width:thin}
 .galerie figure{flex:0 0 min(78%,300px);margin:0;aspect-ratio:4/5;border-radius:20px;overflow:hidden;scroll-snap-align:start;background:linear-gradient(160deg,var(--card),var(--line));display:grid;place-items:center;color:var(--soft);font-size:15px;position:relative}
 .galerie img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.fleches{display:flex;gap:10px;justify-content:flex-end}
-.fleches button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--acc);background:none;color:var(--acc);font-size:20px;cursor:pointer}
-.fleches button:disabled{opacity:.3;cursor:default}
+.cadre-gal{position:relative}
+.fleches{position:absolute;inset:28px 0 8px;display:flex;justify-content:space-between;align-items:center;padding:0 8px;pointer-events:none}
+.fleches button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--acc);background:var(--card);color:var(--acc);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgb(0 0 0/.18);transition:opacity .2s}
+.fleches button:disabled{opacity:0;pointer-events:none}
 .fleches[hidden]{display:none}
 .tete{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
@@ -103,9 +109,11 @@ nav .btn{min-height:44px;padding:0 20px}
   <div class="wrap">
     <div class="tete">
       <h2>Mes réalisations</h2>
+    </div>
+    <div class="cadre-gal">
+      <div class="galerie" id="galerie" tabindex="0" aria-label="Galerie de poses"></div>
       <div class="fleches"><button id="prec" aria-label="Photo précédente">‹</button><button id="suiv" aria-label="Photo suivante">›</button></div>
     </div>
-    <div class="galerie" id="galerie" tabindex="0" aria-label="Galerie de poses"></div>
     <p class="note">Encore plus de poses sur <a id="insta-gal" href="https://www.instagram.com/pretty.nailss40">Instagram</a></p>
   </div>
 </section>
