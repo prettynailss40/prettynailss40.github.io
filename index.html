@@ -79,11 +79,13 @@ nav .btn{min-height:44px;padding:0 20px}
 
 <style>
 #prestations{background:var(--card)}
-.tarifs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 48px;margin-top:32px}
-.tarif{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tarifs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+@media(max-width:720px){.tarifs{grid-template-columns:1fr}}
+.tarif{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px 16px;padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:18px}
 .tarif h3{font-size:25px}
-.tarif .prix{font:600 25px 'Cormorant Garamond',serif;color:var(--acc)}
+.tarif .prix{font:600 26px 'Cormorant Garamond',serif;color:var(--acc);white-space:nowrap}
 .tarif p{margin:0;color:var(--soft);font-size:15px;grid-column:1/-1}
+.tarif .duree{grid-column:1/-1;justify-self:start;margin-top:8px;padding:3px 12px;border-radius:99px;border:1px solid var(--line);color:var(--acc);font-size:13px;white-space:nowrap}
 .note{font-size:14px;color:var(--soft);margin-top:20px}
 </style>
 <section id="prestations">
@@ -238,7 +240,7 @@ const PHOTOS = ['photos/1.jpg', 'photos/2.jpg', 'photos/3.jpg', 'photos/4.jpg', 
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const duree = m => m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '') : m + ' min';
+const duree = m => m >= 60 ? Math.floor(m / 60) + 'h' + (m % 60 ? String(m % 60).padStart(2, '0') : '') : m + '\u00a0min';
 const cle = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const JOURS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
 const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -256,7 +258,7 @@ async function api(params) {
 
 function rendreTarifs() {
   $('tarifs').innerHTML = cfg.prestations.map(p =>
-    `<div class="tarif"><h3>${esc(p.nom)}</h3><span class="prix">${esc(p.prix)} €</span><p>${esc(p.description)} · ${duree(p.duree)}</p></div>`).join('');
+    `<div class="tarif"><h3>${esc(p.nom)}</h3><span class="prix">${esc(p.prix)} €</span><p>${esc(p.description)}</p><span class="duree">⏱ ${duree(p.duree)}</span></div>`).join('');
 }
 
 function rendreGalerie() {
