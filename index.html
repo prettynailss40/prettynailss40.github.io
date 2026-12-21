@@ -50,7 +50,7 @@ nav .btn{min-height:44px;padding:0 20px}
 <style>
 .hero{padding:40px 0 64px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
-.hero img{width:100%;max-width:520px;aspect-ratio:1;border-radius:50%;object-fit:cover;justify-self:center;box-shadow:0 30px 60px -30px rgba(120,50,55,.45)}
+.hero img{pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;width:100%;max-width:520px;aspect-ratio:1;border-radius:50%;object-fit:cover;justify-self:center;box-shadow:0 30px 60px -30px rgba(120,50,55,.45)}
 .hero h1{font-size:clamp(40px,6vw,64px);color:var(--ink)}
 .hero h1 em{color:var(--acc)}
 .hero p{font-size:18px;color:var(--soft);max-width:460px;margin:20px 0 28px}
@@ -67,7 +67,7 @@ nav .btn{min-height:44px;padding:0 20px}
         <a class="btn ghost" id="insta-hero" href="https://www.instagram.com/pretty.nailss40">Voir mon Instagram</a>
       </div>
     </div>
-    <img src="logo.jpg" alt="Logo Pretty Nails : une main aux ongles vernis et le nom pretty.nailss40">
+    <img src="logo.jpg" draggable="false" alt="Logo Pretty Nails : une main aux ongles vernis et le nom pretty.nailss40">
   </div>
 </header>
 
@@ -94,6 +94,8 @@ nav .btn{min-height:44px;padding:0 20px}
 .galerie img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fleches{display:flex;gap:10px;justify-content:flex-end}
 .fleches button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--acc);background:none;color:var(--acc);font-size:20px;cursor:pointer}
+.fleches button:disabled{opacity:.3;cursor:default}
+.fleches[hidden]{display:none}
 .tete{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 <section id="realisations">
@@ -103,7 +105,7 @@ nav .btn{min-height:44px;padding:0 20px}
       <div class="fleches"><button id="prec" aria-label="Photo précédente">‹</button><button id="suiv" aria-label="Photo suivante">›</button></div>
     </div>
     <div class="galerie" id="galerie" tabindex="0" aria-label="Galerie de poses"></div>
-    <p class="note">Encore plus de poses sur <a id="insta-gal" href="https://www.instagram.com/pretty.nailss40">Instagram @pretty.nailss40</a></p>
+    <p class="note">Encore plus de poses sur <a id="insta-gal" href="https://www.instagram.com/pretty.nailss40">Instagram</a></p>
   </div>
 </section>
 
@@ -254,6 +256,17 @@ function rendreGalerie() {
   $('prec').onclick = () => $('galerie').scrollBy({ left: -pas(), behavior: 'smooth' });
   $('suiv').onclick = () => $('galerie').scrollBy({ left: pas(), behavior: 'smooth' });
   $('galerie').addEventListener('keydown', e => { if (e.key === 'ArrowRight') $('suiv').click(); if (e.key === 'ArrowLeft') $('prec').click(); });
+  // Flèches actives seulement s'il reste des photos à voir de ce côté-là
+  const g = $('galerie');
+  const majFleches = () => {
+    const max = g.scrollWidth - g.clientWidth;
+    $('prec').closest('.fleches').hidden = max <= 2;
+    $('prec').disabled = g.scrollLeft <= 2;
+    $('suiv').disabled = g.scrollLeft >= max - 2;
+  };
+  g.addEventListener('scroll', majFleches, { passive: true });
+  addEventListener('resize', majFleches);
+  majFleches();
 }
 
 function rendreInfos() {
@@ -390,6 +403,10 @@ async function afficherAnnulation(id, t) {
     $('ann-info').textContent = e.message;
   }
 }
+
+// Protection du logo : pas de clic droit, de glisser-déposer ni d'appui long sur les images
+document.addEventListener('contextmenu', e => { if (e.target.closest('.hero, img')) e.preventDefault(); });
+document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
 
 async function demarrer() {
   $('annee').textContent = new Date().getFullYear();
