@@ -6,7 +6,7 @@
 <base href="/">
 <title>Pretty Nailss – Prothésiste ongulaire</title>
 <meta name="claude:search" content="Site vitrine d'une prothésiste ongulaire avec ses prestations, une galerie de réalisations, ses réseaux et une prise de rendez-vous en ligne. Le visiteur choisit une prestation, un jour et un créneau puis laisse ses coordonnées. Style rose poudré et doré, typographie élégante, façon site de salon de beauté.">
-<meta name="description" content="Pretty Nailss, prothésiste ongulaire dans les Landes : pose gel, remplissage, semi-permanent. Réserve ton rendez-vous en ligne.">
+<meta name="description" content="Pretty Nailss, prothésiste ongulaire dans les Landes : pose gel, semi-permanent et nail art. Réserve ton rendez-vous en ligne.">
 <link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +62,7 @@ nav .btn{min-height:44px;padding:0 20px}
   <div class="wrap">
     <div>
       <h1>Des ongles qui te <em>ressemblent</em></h1>
-      <p>Prothésiste ongulaire dans les Landes. Pose gel, remplissage, semi-permanent et nail art, sur rendez-vous.</p>
+      <p>Prothésiste ongulaire dans les Landes. Pose gel, semi-permanent et nail art, sur rendez-vous.</p>
       <div class="actions">
         <a class="btn" href="#reserver">Prendre rendez-vous</a>
         <a class="btn ghost" id="insta-hero" href="https://www.instagram.com/pretty.nailss40">Voir mon Instagram</a>
@@ -85,7 +85,7 @@ nav .btn{min-height:44px;padding:0 20px}
   <div class="wrap">
     <h2>Prestations</h2>
     <div class="tarifs" id="tarifs"></div>
-    <p class="note">Nail art : +5 € par ongle décoré. Tarifs indicatifs, à confirmer.</p>
+    <p class="note">Nail art : +5 € sur la prestation. Précise-le dans la remarque en réservant.</p>
   </div>
 </section>
 
@@ -214,12 +214,10 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbyKngeJKDgJqtgvSZVHIDxc
 const DEMO = !API_URL;
 const SECOURS = {
   prestations: [
-    { id: 1, nom: 'Pose gel / capsules', prix: 45, duree: 90, description: 'Rallongement avec capsules et gel, forme et couleur au choix' },
-    { id: 2, nom: 'Remplissage', prix: 35, duree: 75, description: 'Entretien de ta pose toutes les 3 à 4 semaines' },
-    { id: 3, nom: 'Semi-permanent mains', prix: 25, duree: 45, description: 'Vernis semi-permanent, tenue 2 à 3 semaines' },
-    { id: 4, nom: 'Semi-permanent pieds', prix: 30, duree: 45, description: 'Vernis semi-permanent sur les pieds' },
-    { id: 5, nom: 'Renfort ongles naturels', prix: 35, duree: 60, description: 'Gel sur tes ongles naturels pour les renforcer' },
-    { id: 6, nom: 'Dépose', prix: 15, duree: 30, description: 'Retrait propre de gel ou semi-permanent' },
+    { id: 1, nom: 'Pose gel capsule américaine', prix: 15, duree: 150, description: 'Capsule américaine et gel, forme et couleur au choix' },
+    { id: 2, nom: 'Pose gel demi-capsule', prix: 15, duree: 150, description: 'Demi-capsule et gel, forme et couleur au choix' },
+    { id: 3, nom: 'Semi-permanent mains', prix: 10, duree: 90, description: 'Vernis semi-permanent sur les mains' },
+    { id: 4, nom: 'Semi-permanent pieds', prix: 10, duree: 90, description: 'Vernis semi-permanent sur les pieds' },
   ],
   joursOuverts: [false, true, true, true, true, true, false],
   joursMax: 30,
