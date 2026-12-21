@@ -137,7 +137,7 @@ textarea{min-height:80px;resize:vertical}
 .msg.err{color:light-dark(#B0303A,#FF9AA2)}
 .ok{background:var(--bg);border-radius:20px;padding:32px;text-align:center;max-width:560px}
 .ok h3{font-size:34px;color:var(--acc);margin-bottom:8px}
-.demo{display:inline-block;margin-top:10px;font-size:13px;color:var(--soft)}
+.demo{margin-top:10px;font-size:13px;color:var(--soft)}
 @media(max-width:600px){form{grid-template-columns:1fr}}
 </style>
 <section id="reserver">
@@ -356,7 +356,7 @@ $('form').addEventListener('submit', async e => {
       if (!j.ok) throw new Error(j.erreur);
     }
     const p = cfg.prestations.find(x => x.id === choix.presta);
-    $('resa').innerHTML = `<div class="ok" role="status"><h3>C'est réservé ✨</h3><p><b>${esc(p.nom)}</b><br>${esc(longue(choix.date))} à ${choix.heure.replace(':', 'h')}</p><p>Tu vas recevoir un e-mail de confirmation à <b>${esc(data.email)}</b>, puis un rappel la veille.</p></div>`;
+    $('resa').innerHTML = `<div class="ok" role="status"><h3>C'est réservé ✨</h3><p><b>${esc(p.nom)}</b><br>${esc(longue(choix.date))} à ${choix.heure.replace(':', 'h')}</p><p>Tu vas recevoir un e-mail de confirmation à <b>${esc(data.email)}</b>, puis un rappel la veille. Pense à regarder dans tes spams.</p></div>`;
   } catch (err) {
     msg.className = 'msg err'; msg.textContent = err.message || 'Une erreur est survenue, réessaie.';
     $('envoyer').disabled = false;
@@ -364,12 +364,41 @@ $('form').addEventListener('submit', async e => {
   }
 });
 
+async function post(data) {
+  const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify(data) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.erreur || 'Erreur');
+  return j;
+}
+
+async function afficherAnnulation(id, t) {
+  $('resa').innerHTML = `<div class="ok" role="status"><h3>Annuler ton rendez-vous ?</h3><p id="ann-info">Chargement…</p><button class="btn" id="ann-btn" hidden>Oui, annuler</button></div>`;
+  $('reserver').scrollIntoView();
+  try {
+    const r = await post({ action: 'infoRdv', id, t });
+    $('ann-info').innerHTML = `<b>${esc(r.presta)}</b><br>${esc(r.quand)}`;
+    $('ann-btn').hidden = false;
+    $('ann-btn').onclick = async () => {
+      $('ann-btn').disabled = true; $('ann-btn').textContent = 'Annulation…';
+      try {
+        const a = await post({ action: 'annuler', id, t });
+        $('ann-info').textContent = a.message; $('ann-btn').remove();
+        history.replaceState(null, '', location.pathname + '#reserver');
+      } catch (e) { $('ann-info').textContent = e.message; $('ann-btn').disabled = false; $('ann-btn').textContent = 'Oui, annuler'; }
+    };
+  } catch (e) {
+    $('ann-info').textContent = e.message;
+  }
+}
+
 async function demarrer() {
   $('annee').textContent = new Date().getFullYear();
   $('demo').hidden = !DEMO;
   rendreGalerie();
   if (!DEMO) { try { cfg = await api({ action: 'config' }); } catch (e) { cfg = SECOURS; } }
   rendreTarifs(); rendreInfos(); rendrePrestas();
+  const q = new URLSearchParams(location.search);
+  if (q.get('annuler') && q.get('t') && !DEMO) afficherAnnulation(q.get('annuler'), q.get('t'));
 }
 demarrer();
 }
