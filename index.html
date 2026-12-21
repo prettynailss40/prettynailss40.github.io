@@ -154,9 +154,10 @@ textarea{min-height:80px;resize:vertical}
         <h3><b>4.</b> Tes coordonnées</h3>
         <form id="form" novalidate>
           <div class="recap" id="recap"></div>
-          <label>Prénom et nom<input id="f-nom" name="nom" autocomplete="name" required></label>
+          <label>Prénom<input id="f-prenom" name="prenom" autocomplete="given-name" required></label>
+          <label>Nom<input id="f-nom" name="nom" autocomplete="family-name" required></label>
           <label>Téléphone<input id="f-tel" name="telephone" type="tel" autocomplete="tel" required></label>
-          <label class="large">E-mail (pour la confirmation)<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+          <label>E-mail (pour la confirmation)<input id="f-email" name="email" type="email" autocomplete="email" required></label>
           <label class="large">Une remarque ? (forme, couleur, inspiration…)<textarea id="f-note" name="note" maxlength="500"></textarea></label>
           <label class="piege" aria-hidden="true">Ne pas remplir<input id="f-site" name="site" tabindex="-1" autocomplete="off"></label>
           <label class="accord"><input type="checkbox" id="f-ok" required><span>J'accepte que mes coordonnées servent uniquement à gérer mon rendez-vous.</span></label>
@@ -356,8 +357,9 @@ $('c-heure').addEventListener('click', e => {
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
   const msg = $('msg'); msg.className = 'msg err';
-  const data = { prestation: choix.presta, date: choix.date, heure: choix.heure, nom: $('f-nom').value.trim(), telephone: $('f-tel').value.trim(), email: $('f-email').value.trim(), note: $('f-note').value.trim(), site: $('f-site').value };
-  if (data.nom.length < 2) return msg.textContent = 'Indique ton prénom et ton nom.';
+  const prenom = $('f-prenom').value.trim();
+  const data = { prestation: choix.presta, date: choix.date, heure: choix.heure, prenom, nom: (prenom + ' ' + $('f-nom').value.trim()).trim(), telephone: $('f-tel').value.trim(), email: $('f-email').value.trim(), note: $('f-note').value.trim(), site: $('f-site').value };
+  if (prenom.length < 1 || $('f-nom').value.trim().length < 1) return msg.textContent = 'Indique ton prénom et ton nom.';
   if (data.telephone.replace(/\D/g, '').length < 10) return msg.textContent = 'Vérifie ton numéro de téléphone.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return msg.textContent = 'Vérifie ton adresse e-mail.';
   if (!$('f-ok').checked) return msg.textContent = 'Coche la case pour accepter.';
