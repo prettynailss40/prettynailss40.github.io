@@ -1,9 +1,18 @@
-// prettynailss40.fr/agenda : fabrique le fichier .ics pour ajouter le rendez-vous au Calendrier de l'iPhone
+// prettynailss40.fr/agenda : un seul bouton « Ajouter à mon agenda »
+// iPhone, iPad, Mac -> fichier .ics (Calendrier Apple) ; Android, PC… -> Google Agenda
 export async function onRequest({ request }) {
   const q = new URL(request.url).searchParams;
   const date = v => /^\d{8}T\d{6}Z$/.test(v || '') ? v : null;
   const debut = date(q.get('debut')), fin = date(q.get('fin'));
   if (!debut || !fin) return new Response('Lien invalide', { status: 400 });
+  const ua = request.headers.get('user-agent') || '';
+  const apple = /iPhone|iPad|iPod|Macintosh/i.test(ua) && !/Android/i.test(ua);
+  if (!apple) {
+    const g = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      '&text=' + encodeURIComponent(q.get('titre') || 'Rendez-vous Pretty Nailss') + '&dates=' + debut + '/' + fin +
+      '&details=' + encodeURIComponent(q.get('details') || '') + (q.get('lieu') ? '&location=' + encodeURIComponent(q.get('lieu')) : '');
+    return Response.redirect(g, 302);
+  }
   const txt = (v, max) => String(v || '').slice(0, max)
     .replace(/\\/g, '\\\\').replace(/[,;]/g, m => '\\' + m).replace(/\r?\n/g, '\\n');
   const titre = txt(q.get('titre'), 120) || 'Rendez-vous Pretty Nailss';
