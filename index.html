@@ -171,6 +171,18 @@ textarea{min-height:80px;resize:vertical}
 .accord input{min-height:auto;width:20px;height:20px;margin-top:3px}
 .piege{position:absolute;left:-9999px}
 .recap{grid-column:1/-1;background:var(--bg);border-radius:14px;padding:14px 16px}
+.photos-insp{grid-column:1/-1;display:flex;flex-direction:column;gap:10px}
+.ajout-photo{display:flex!important;flex-direction:row!important;align-items:center;flex-wrap:wrap;gap:4px 12px;cursor:pointer;padding:12px 16px;border:1.5px dashed var(--line);border-radius:14px;background:var(--bg)}
+.ajout-photo input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.ajout-photo span{color:var(--acc);font-weight:500}
+.ajout-photo small{color:var(--soft);font-size:13px}
+.ajout-photo:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.ajout-photo[hidden]{display:none!important}
+.vignettes{display:flex;gap:10px;flex-wrap:wrap}
+.vignettes:empty{display:none}
+.vignettes figure{position:relative;margin:0;width:76px;height:76px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.vignettes img{width:100%;height:100%;object-fit:cover}
+.vignettes button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgb(0 0 0/.6);color:#fff;font-size:15px;line-height:1;cursor:pointer}
 .interrupteur{display:flex!important;flex-direction:row!important;align-items:center;gap:14px;cursor:pointer;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 .interrupteur input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
 .interrupteur .glissiere{flex:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
@@ -203,6 +215,10 @@ textarea{min-height:80px;resize:vertical}
           <label>E-mail (pour la confirmation)<input id="f-email" name="email" type="email" autocomplete="email" required></label>
           <label class="interrupteur large"><input type="checkbox" id="f-nailart" role="switch"><span class="glissiere" aria-hidden="true"></span><span>Ajouter du nail art <b>(+<span id="prix-na">5</span> €)</b></span></label>
           <label class="large">Une remarque ? (forme, couleur, inspiration…)<textarea id="f-note" name="note" maxlength="500"></textarea></label>
+          <div class="large photos-insp">
+            <label class="ajout-photo"><input type="file" id="f-photos" accept="image/*" multiple><span>📎 Ajouter une photo d'inspiration</span><small>3 photos maximum</small></label>
+            <div class="vignettes" id="vignettes"></div>
+          </div>
           <label class="piege" aria-hidden="true">Ne pas remplir<input id="f-site" name="site" tabindex="-1" autocomplete="off"></label>
           <label class="accord"><input type="checkbox" id="f-ok" required><span>J'accepte que mes coordonnées servent uniquement à gérer mon rendez-vous (<a href="#confidentialite" id="lien-conf">politique de confidentialité</a>).</span></label>
           <p class="msg" id="msg" role="status"></p>
@@ -250,7 +266,7 @@ footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
       <summary>Politique de confidentialité</summary>
       <div class="politique">
         <p><b>Qui gère tes données ?</b> Romane Fron EI (Pretty Nailss), 324 route de Bidouse, 40160 Parentis-en-Born – contact@prettynailss40.fr.</p>
-        <p><b>Quelles données ?</b> Quand tu réserves : ton prénom, ton nom, ton téléphone, ton e-mail, la prestation choisie, la date et ta remarque éventuelle.</p>
+        <p><b>Quelles données ?</b> Quand tu réserves : ton prénom, ton nom, ton téléphone, ton e-mail, la prestation choisie, la date et ta remarque et tes photos d'inspiration éventuelles.</p>
         <p><b>Pourquoi ?</b> Uniquement pour gérer ton rendez-vous : le confirmer, t'envoyer un rappel la veille, te permettre de l'annuler et te contacter si besoin. Elles ne servent jamais à de la publicité et ne sont jamais vendues ni transmises à d'autres personnes.</p>
         <p><b>Où sont-elles stockées ?</b> Dans les outils Google (Agenda, Sheets, Gmail) utilisés pour gérer les réservations. Le site est hébergé par Cloudflare. Ces prestataires peuvent stocker des données hors de l'Union européenne, avec des garanties prévues par le RGPD.</p>
         <p><b>Combien de temps ?</b> 3 ans après ton dernier rendez-vous, puis elles sont supprimées.</p>
@@ -416,11 +432,45 @@ $('c-heure').addEventListener('click', e => {
   $('e-form').scrollIntoView({ block: 'nearest' });
 });
 
+// Photos d'inspiration : réduites dans le navigateur (1600 px max, JPEG) avant l'envoi
+let photosInsp = [];
+function reduirePhoto(fichier) {
+  return new Promise((ok, ko) => {
+    const url = URL.createObjectURL(fichier), img = new Image();
+    img.onload = () => {
+      const r = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      const apercu = c.toDataURL('image/jpeg', 0.82);
+      ok({ type: 'image/jpeg', data: apercu.split(',')[1], apercu });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); ko(new Error('Image illisible')); };
+    img.src = url;
+  });
+}
+function rendreVignettes() {
+  $('vignettes').innerHTML = photosInsp.map((p, i) => `<figure><img src="${p.apercu}" alt="Photo d'inspiration ${i + 1}"><button type="button" data-suppr="${i}" aria-label="Retirer la photo ${i + 1}">×</button></figure>`).join('');
+  $('f-photos').closest('.ajout-photo').hidden = photosInsp.length >= 3;
+}
+$('f-photos').addEventListener('change', async e => {
+  const msg = $('msg');
+  for (const f of [...e.target.files]) {
+    if (photosInsp.length >= 3) break;
+    if (!f.type.startsWith('image/')) continue;
+    try { photosInsp.push(await reduirePhoto(f)); } catch (err) { msg.className = 'msg err'; msg.textContent = 'Une photo n\'a pas pu être ajoutée.'; }
+  }
+  e.target.value = ''; rendreVignettes();
+});
+$('vignettes').addEventListener('click', e => {
+  const b = e.target.closest('[data-suppr]'); if (!b) return;
+  photosInsp.splice(Number(b.dataset.suppr), 1); rendreVignettes();
+});
+
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
   const msg = $('msg'); msg.className = 'msg err';
   const prenom = $('f-prenom').value.trim();
-  const data = { prestation: choix.presta, date: choix.date, heure: choix.heure, prenom, nom: (prenom + ' ' + $('f-nom').value.trim()).trim(), telephone: $('f-tel').value.trim(), email: $('f-email').value.trim(), note: $('f-note').value.trim(), nailart: $('f-nailart').checked, site: $('f-site').value };
+  const data = { prestation: choix.presta, date: choix.date, heure: choix.heure, prenom, nom: (prenom + ' ' + $('f-nom').value.trim()).trim(), telephone: $('f-tel').value.trim(), email: $('f-email').value.trim(), note: $('f-note').value.trim(), nailart: $('f-nailart').checked, photos: photosInsp.map(({ type, data }) => ({ type, data })), site: $('f-site').value };
   if (prenom.length < 1 || $('f-nom').value.trim().length < 1) return msg.textContent = 'Indique ton prénom et ton nom.';
   if (data.telephone.replace(/\D/g, '').length < 10) return msg.textContent = 'Vérifie ton numéro de téléphone.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return msg.textContent = 'Vérifie ton adresse e-mail.';
