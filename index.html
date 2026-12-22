@@ -483,7 +483,9 @@ $('form').addEventListener('submit', async e => {
       if (!j.ok) throw new Error(j.erreur);
     }
     const p = cfg.prestations.find(x => x.id === choix.presta);
-    $('resa').innerHTML = `<div class="ok" role="status"><h3>C'est réservé ✨</h3><p><b>${esc(p.nom)}</b><br>${esc(longue(choix.date))} à ${choix.heure.replace(':', 'h')}</p><p>Tu vas recevoir un e-mail de confirmation à <b>${esc(data.email)}</b>, puis un rappel la veille. Pense à regarder dans tes spams.</p></div>`;
+    $('resa').innerHTML = `<div class="ok" role="status"><h3>C'est réservé ✨</h3><p><b>${esc(p.nom)}${data.nailart ? ' + nail art' : ''}</b><br>${esc(longue(choix.date))} à ${choix.heure.replace(':', 'h')}</p><p>Tu vas recevoir un e-mail de confirmation à <b>${esc(data.email)}</b>, puis un rappel la veille. Pense à regarder dans tes spams.</p></div>`;
+    photosInsp = [];
+    $('reserver').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) {
     msg.className = 'msg err'; msg.textContent = err.message || 'Une erreur est survenue, réessaie.';
     $('envoyer').disabled = false;
