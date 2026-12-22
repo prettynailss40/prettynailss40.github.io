@@ -253,6 +253,35 @@ footer details{max-width:620px}
 footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .politique p{margin:0 0 10px}
 </style>
+<style>
+.fen-avis{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgb(30 12 14/.6);backdrop-filter:blur(4px)}
+.fen-avis[hidden]{display:none}
+.fen-avis .carte{width:min(460px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 24px;position:relative;box-shadow:0 20px 60px rgb(0 0 0/.35)}
+.fen-avis h2{font-size:32px;margin-bottom:6px}
+.fen-avis .sous{color:var(--soft);font-size:15px;margin:0 0 18px}
+.fen-avis .fermer{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:none;color:var(--soft);font-size:24px;cursor:pointer}
+.etoiles-choix{display:flex;gap:6px;margin:0 0 16px}
+.etoiles-choix button{width:48px;height:48px;border:0;background:none;font-size:34px;line-height:1;color:var(--line);cursor:pointer;padding:0}
+.etoiles-choix button.on{color:var(--acc)}
+.fen-avis textarea{width:100%;min-height:110px;resize:vertical;font:inherit;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:inherit;box-sizing:border-box}
+.fen-avis .btn{width:100%;margin-top:14px}
+.fen-avis .msg{min-height:22px;margin:10px 0 0;font-size:14px}
+</style>
+<div class="fen-avis" id="fen-avis" role="dialog" aria-modal="true" aria-labelledby="titre-avis" hidden>
+  <div class="carte">
+    <button class="fermer" type="button" id="fermer-avis" aria-label="Fermer">×</button>
+    <h2 id="titre-avis">Ton avis 💅</h2>
+    <p class="sous" id="sous-avis">Chargement…</p>
+    <form id="form-avis" novalidate hidden>
+      <div class="etoiles-choix" id="etoiles-avis" role="radiogroup" aria-label="Note sur 5"></div>
+      <label for="texte-avis" class="sous" style="display:block;margin-bottom:8px">Raconte-moi en quelques mots</label>
+      <textarea id="texte-avis" maxlength="600" placeholder="J'ai adoré ma pose…"></textarea>
+      <button class="btn" type="submit" id="envoyer-avis">Envoyer mon avis</button>
+    </form>
+    <p class="msg" id="msg-avis" role="status"></p>
+  </div>
+</div>
+
 <footer>
   <div class="wrap">
     <span>© <span id="annee"></span> Pretty Nailss</span>
@@ -271,7 +300,7 @@ footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
         <p><b>Où sont-elles stockées ?</b> Dans les outils Google (Agenda, Sheets, Gmail) utilisés pour gérer les réservations. Le site est hébergé par Cloudflare. Ces prestataires peuvent stocker des données hors de l'Union européenne, avec des garanties prévues par le RGPD.</p>
         <p><b>Combien de temps ?</b> 3 ans après ton dernier rendez-vous, puis elles sont supprimées.</p>
         <p><b>Tes droits :</b> tu peux demander à consulter, corriger ou supprimer tes données, ou t'opposer à leur utilisation, en écrivant à contact@prettynailss40.fr. Si tu n'es pas satisfaite de la réponse, tu peux saisir la CNIL (cnil.fr).</p>
-        <p><b>Cookies :</b> ce site n'utilise ni cookies publicitaires ni outil de suivi.</p>
+        <p><b>Cookies et statistiques :</b> ce site n'utilise aucun cookie. Il compte les visites de façon anonyme (Cloudflare Web Analytics) : nombre de pages vues, pays, type d'appareil, site d'où l'on vient. Aucune donnée ne permet de t'identifier.</p>
       </div>
     </details>
   </div>
@@ -524,6 +553,35 @@ async function afficherAnnulation(id, t) {
 document.addEventListener('contextmenu', e => { if (e.target.closest('.hero, img')) e.preventDefault(); });
 document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
 
+// Avis : le lien de l'e-mail « Merci pour ta visite » ouvre cette fenêtre
+async function ouvrirAvis(id, t) {
+  const fen = $('fen-avis'), msg = $('msg-avis'); let note = 0;
+  fen.hidden = false;
+  const fermer = () => { fen.hidden = true; history.replaceState(null, '', '/'); };
+  $('fermer-avis').onclick = fermer;
+  fen.addEventListener('click', e => { if (e.target === fen) fermer(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !fen.hidden) fermer(); });
+  const etoiles = () => { $('etoiles-avis').innerHTML = [1, 2, 3, 4, 5].map(n => `<button type="button" role="radio" aria-checked="${n === note}" aria-label="${n} étoile${n > 1 ? 's' : ''}" data-n="${n}" class="${n <= note ? 'on' : ''}">★</button>`).join(''); };
+  $('etoiles-avis').onclick = e => { const b = e.target.closest('[data-n]'); if (b) { note = Number(b.dataset.n); etoiles(); } };
+  try {
+    const r = await post({ action: 'infoAvis', id, t });
+    $('titre-avis').textContent = `Merci ${r.prenom} 💅`;
+    $('sous-avis').textContent = `${r.presta} · ${r.quand}`;
+    if (r.dejaDonne) { msg.textContent = 'Tu as déjà donné ton avis, merci beaucoup 💕'; return; }
+    etoiles(); $('form-avis').hidden = false;
+  } catch (err) { $('sous-avis').textContent = ''; msg.className = 'msg err'; msg.textContent = err.message; return; }
+  $('form-avis').onsubmit = async e => {
+    e.preventDefault(); msg.className = 'msg err';
+    if (!note) return msg.textContent = 'Choisis une note en touchant les étoiles.';
+    if ($('texte-avis').value.trim().length < 3) return msg.textContent = 'Écris quelques mots sur ta visite.';
+    $('envoyer-avis').disabled = true; msg.className = 'msg'; msg.textContent = 'Envoi…';
+    try {
+      const r = await post({ action: 'laisserAvis', id, t, note, texte: $('texte-avis').value.trim() });
+      $('form-avis').hidden = true; msg.textContent = r.message;
+    } catch (err) { msg.className = 'msg err'; msg.textContent = err.message; $('envoyer-avis').disabled = false; }
+  };
+}
+
 async function demarrer() {
   $('annee').textContent = new Date().getFullYear();
   $('demo').hidden = !DEMO;
@@ -535,6 +593,7 @@ async function demarrer() {
   $('lien-conf').addEventListener('click', () => { $('confidentialite').open = true; });
   const q = new URLSearchParams(location.search);
   if (q.get('annuler') && q.get('t') && !DEMO) afficherAnnulation(q.get('annuler'), q.get('t'));
+  if (q.get('avis') && q.get('t') && !DEMO) ouvrirAvis(q.get('avis'), q.get('t'));
 }
 demarrer();
 }
