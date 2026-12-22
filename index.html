@@ -7,6 +7,16 @@
 <title>Pretty Nailss – Prothésiste ongulaire</title>
 <meta name="claude:search" content="Site vitrine d'une prothésiste ongulaire avec ses prestations, une galerie de réalisations, ses réseaux et une prise de rendez-vous en ligne. Le visiteur choisit une prestation, un jour et un créneau puis laisse ses coordonnées. Style rose poudré et doré, typographie élégante, façon site de salon de beauté.">
 <meta name="description" content="Pretty Nailss, prothésiste ongulaire dans les Landes : pose gel, semi-permanent et nail art. Réserve ton rendez-vous en ligne.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pretty Nailss">
+<meta property="og:title" content="Pretty Nailss – Prothésiste ongulaire dans les Landes">
+<meta property="og:description" content="Pose gel, semi-permanent et nail art à petits prix. Réserve ton rendez-vous en ligne.">
+<meta property="og:url" content="https://prettynailss40.fr/">
+<meta property="og:image" content="https://prettynailss40.fr/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,7 +102,7 @@ nav .btn{min-height:44px;padding:0 20px}
   <div class="wrap">
     <h2>Prestations</h2>
     <div class="tarifs" id="tarifs"></div>
-    <p class="note">Nail art : +5 € sur la prestation. Précise-le dans la remarque en réservant.</p>
+    <p class="note">Nail art : +5 € sur la prestation, à ajouter en un clic au moment de réserver.</p>
   </div>
 </section>
 
@@ -122,6 +132,20 @@ button,a,.galerie{touch-action:manipulation}
 </section>
 
 <style>
+.avis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin-top:32px}
+.avis figure{margin:0;padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;gap:12px}
+.avis .etoiles{color:var(--acc);letter-spacing:3px;font-size:17px}
+.avis blockquote{margin:0;font-size:16px;line-height:1.6}
+.avis figcaption{color:var(--soft);font-size:14px}
+</style>
+<section id="avis" hidden>
+  <div class="wrap">
+    <h2>Avis clientes</h2>
+    <div class="avis" id="liste-avis"></div>
+  </div>
+</section>
+
+<style>
 #reserver{background:var(--card)}
 .etape{margin-top:36px}
 .etape h3{font:500 15px Jost,sans-serif;color:var(--soft);margin-bottom:12px}
@@ -147,6 +171,13 @@ textarea{min-height:80px;resize:vertical}
 .accord input{min-height:auto;width:20px;height:20px;margin-top:3px}
 .piege{position:absolute;left:-9999px}
 .recap{grid-column:1/-1;background:var(--bg);border-radius:14px;padding:14px 16px}
+.interrupteur{display:flex!important;flex-direction:row!important;align-items:center;gap:14px;cursor:pointer;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.interrupteur input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.interrupteur .glissiere{flex:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
+.interrupteur .glissiere::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgb(0 0 0/.25);transition:transform .2s}
+.interrupteur input:checked+.glissiere{background:var(--acc)}
+.interrupteur input:checked+.glissiere::after{transform:translateX(20px)}
+.interrupteur input:focus-visible+.glissiere{outline:2px solid var(--acc);outline-offset:3px}
 .msg{grid-column:1/-1;margin:0;font-weight:500}
 .msg.err{color:light-dark(#B0303A,#FF9AA2)}
 .ok{background:var(--bg);border-radius:20px;padding:32px;text-align:center;max-width:560px}
@@ -170,9 +201,10 @@ textarea{min-height:80px;resize:vertical}
           <label>Nom<input id="f-nom" name="nom" autocomplete="family-name" required></label>
           <label>Téléphone<input id="f-tel" name="telephone" type="tel" autocomplete="tel" required></label>
           <label>E-mail (pour la confirmation)<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+          <label class="interrupteur large"><input type="checkbox" id="f-nailart" role="switch"><span class="glissiere" aria-hidden="true"></span><span>Ajouter du nail art <b>(+<span id="prix-na">5</span> €)</b></span></label>
           <label class="large">Une remarque ? (forme, couleur, inspiration…)<textarea id="f-note" name="note" maxlength="500"></textarea></label>
           <label class="piege" aria-hidden="true">Ne pas remplir<input id="f-site" name="site" tabindex="-1" autocomplete="off"></label>
-          <label class="accord"><input type="checkbox" id="f-ok" required><span>J'accepte que mes coordonnées servent uniquement à gérer mon rendez-vous.</span></label>
+          <label class="accord"><input type="checkbox" id="f-ok" required><span>J'accepte que mes coordonnées servent uniquement à gérer mon rendez-vous (<a href="#confidentialite" id="lien-conf">politique de confidentialité</a>).</span></label>
           <p class="msg" id="msg" role="status"></p>
           <button class="btn large" id="envoyer" type="submit">Confirmer le rendez-vous</button>
         </form>
@@ -203,6 +235,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 footer details{max-width:620px}
 footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.politique p{margin:0 0 10px}
 </style>
 <footer>
   <div class="wrap">
@@ -211,8 +244,19 @@ footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
       <summary>Mentions légales</summary>
       <p>Pretty Nailss – Romane Fron EI (entrepreneur individuel). SIRET en cours d'attribution.<br>
       Contact : contact@prettynailss40.fr – 07 66 36 00 51. Adresse : 324 route de Bidouse, 40160 Parentis-en-Born.<br>
-      Hébergement : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA.<br>
-      Données personnelles : les informations saisies lors d'une réservation servent uniquement à gérer le rendez-vous et ne sont jamais transmises à des tiers. Pour les consulter ou les supprimer, écris à contact@prettynailss40.fr.</p>
+      Hébergement : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA.</p>
+    </details>
+    <details id="confidentialite">
+      <summary>Politique de confidentialité</summary>
+      <div class="politique">
+        <p><b>Qui gère tes données ?</b> Romane Fron EI (Pretty Nailss), 324 route de Bidouse, 40160 Parentis-en-Born – contact@prettynailss40.fr.</p>
+        <p><b>Quelles données ?</b> Quand tu réserves : ton prénom, ton nom, ton téléphone, ton e-mail, la prestation choisie, la date et ta remarque éventuelle.</p>
+        <p><b>Pourquoi ?</b> Uniquement pour gérer ton rendez-vous : le confirmer, t'envoyer un rappel la veille, te permettre de l'annuler et te contacter si besoin. Elles ne servent jamais à de la publicité et ne sont jamais vendues ni transmises à d'autres personnes.</p>
+        <p><b>Où sont-elles stockées ?</b> Dans les outils Google (Agenda, Sheets, Gmail) utilisés pour gérer les réservations. Le site est hébergé par Cloudflare. Ces prestataires peuvent stocker des données hors de l'Union européenne, avec des garanties prévues par le RGPD.</p>
+        <p><b>Combien de temps ?</b> 3 ans après ton dernier rendez-vous, puis elles sont supprimées.</p>
+        <p><b>Tes droits :</b> tu peux demander à consulter, corriger ou supprimer tes données, ou t'opposer à leur utilisation, en écrivant à contact@prettynailss40.fr. Si tu n'es pas satisfaite de la réponse, tu peux saisir la CNIL (cnil.fr).</p>
+        <p><b>Cookies :</b> ce site n'utilise ni cookies publicitaires ni outil de suivi.</p>
+      </div>
     </details>
   </div>
 </footer>
@@ -281,6 +325,12 @@ function rendreGalerie() {
   majFleches();
 }
 
+function rendreAvis() {
+  const a = Array.isArray(cfg.avis) ? cfg.avis : [];
+  $('avis').hidden = !a.length;
+  $('liste-avis').innerHTML = a.map(x => `<figure><span class="etoiles" aria-label="${x.note} sur 5">${'★'.repeat(x.note)}${'☆'.repeat(5 - x.note)}</span><blockquote>${esc(x.texte)}</blockquote><figcaption>— ${esc(x.prenom)}</figcaption></figure>`).join('');
+}
+
 function rendreInfos() {
   const i = cfg.infos || {};
   $('adresse').textContent = i.adresse || 'Landes (40)';
@@ -341,7 +391,8 @@ async function rendreHeures() {
 
 function majRecap() {
   const p = cfg.prestations.find(x => x.id === choix.presta);
-  $('recap').innerHTML = `<b>${esc(p.nom)}</b> · ${esc(p.prix)} €<br>${esc(longue(choix.date))} à ${choix.heure.replace(':', 'h')}`;
+  const na = $('f-nailart').checked, pna = Number(cfg.prixNailArt) || 5;
+  $('recap').innerHTML = `<b>${esc(p.nom)}${na ? ' + nail art' : ''}</b> · ${esc(Number(p.prix) + (na ? pna : 0))} €<br>${esc(longue(choix.date))} à ${choix.heure.replace(':', 'h')}`;
 }
 
 $('c-presta').addEventListener('click', e => {
@@ -369,7 +420,7 @@ $('form').addEventListener('submit', async e => {
   e.preventDefault();
   const msg = $('msg'); msg.className = 'msg err';
   const prenom = $('f-prenom').value.trim();
-  const data = { prestation: choix.presta, date: choix.date, heure: choix.heure, prenom, nom: (prenom + ' ' + $('f-nom').value.trim()).trim(), telephone: $('f-tel').value.trim(), email: $('f-email').value.trim(), note: $('f-note').value.trim(), site: $('f-site').value };
+  const data = { prestation: choix.presta, date: choix.date, heure: choix.heure, prenom, nom: (prenom + ' ' + $('f-nom').value.trim()).trim(), telephone: $('f-tel').value.trim(), email: $('f-email').value.trim(), note: $('f-note').value.trim(), nailart: $('f-nailart').checked, site: $('f-site').value };
   if (prenom.length < 1 || $('f-nom').value.trim().length < 1) return msg.textContent = 'Indique ton prénom et ton nom.';
   if (data.telephone.replace(/\D/g, '').length < 10) return msg.textContent = 'Vérifie ton numéro de téléphone.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return msg.textContent = 'Vérifie ton adresse e-mail.';
@@ -426,7 +477,10 @@ async function demarrer() {
   $('demo').hidden = !DEMO;
   rendreGalerie();
   if (!DEMO) { try { cfg = await api({ action: 'config' }); } catch (e) { cfg = SECOURS; } }
-  rendreTarifs(); rendreInfos(); rendrePrestas();
+  rendreTarifs(); rendreInfos(); rendrePrestas(); rendreAvis();
+  $('prix-na').textContent = Number(cfg.prixNailArt) || 5;
+  $('f-nailart').addEventListener('change', () => { if (choix.presta && choix.heure) majRecap(); });
+  $('lien-conf').addEventListener('click', () => { $('confidentialite').open = true; });
   const q = new URLSearchParams(location.search);
   if (q.get('annuler') && q.get('t') && !DEMO) afficherAnnulation(q.get('annuler'), q.get('t'));
 }
